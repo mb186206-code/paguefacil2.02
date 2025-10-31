@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagueFácil — Verificador de Juros Abusivos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f4f6f8;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0a2a5e, #124a79);
+      color: white;
+      padding: 25px 10px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 26px;
+      margin: 0;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 750px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    form label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.2s;
+    }
+
+    form input:focus, form textarea:focus, form select:focus {
+      border-color: #124a79;
+      outline: none;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      background: #124a79;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0a2a5e;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 25px;
+      background: #0a2a5e;
+      color: white;
+    }
+
+    footer a {
+      color: #ffde59;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><i class="fa-solid fa-scale-balanced"></i> PagueFácil — Verificador de Juros Abusivos</h1>
+    <p>Preencha abaixo e descubra se está pagando juros abusivos.</p>
+  </header>
+
+  <main>
+    <form id="formulario">
+      <label>Nome completo</label>
+      <input type="text" id="nome" required>
+
+      <label>CPF</label>
+      <input type="text" id="cpf" required>
+
+      <label>E-mail</label>
+      <input type="email" id="email" required>
+
+      <label>Telefone / WhatsApp</label>
+      <input type="text" id="telefone" required>
+
+      <label>Tipo de contrato</label>
+      <input type="text" id="contrato" placeholder="Empréstimo, financiamento, cartão..." required>
+
+      <label>Banco ou instituição financeira</label>
+      <input type="text" id="banco" required>
+
+      <label>Valor total do contrato</label>
+      <input type="text" id="valorContrato" required>
+
+      <label>Valor atual das parcelas</label>
+      <input type="text" id="valorParcelas" required>
+
+      <label>Quantidade de parcelas pagas e a pagar</label>
+      <input type="text" id="parcelas" required>
+
+      <label>Taxa de juros informada (se souber)</label>
+      <input type="text" id="juros">
+
+      <label>Observações adicionais</label>
+      <textarea id="obs" rows="4"></textarea>
+
+      <button type="submit">Enviar para análise gratuita</button>
+    </form>
+
+    <section style="margin-top: 40px;">
+      <h2>Sobre a PagueFácil</h2>
+      <p>
+        A <strong>PagueFácil</strong> é uma equipe jurídica especializada em identificar e resolver
+        situações de <strong>juros abusivos</strong> em contratos de empréstimo, financiamento, cartão de crédito e consignado.
+        Com <strong>5 anos de experiência</strong> no mercado, nossa missão é garantir que você pague apenas o que é justo.
+        Realizamos <strong>análises gratuitas</strong> e sem compromisso — nossa equipe entra em contato com você
+        após avaliar seu contrato.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>📞 Atendimento: <a href="https://wa.me/5521983490595" target="_blank">+55 21 98349-0595</a></p>
+    <p>✉️ E-mail: <a href="mailto:paguefacilrj021@gmail.com">paguefacilrj021@gmail.com</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('formulario').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value;
+      const cpf = document.getElementById('cpf').value;
+      const email = document.getElementById('email').value;
+      const telefone = document.getElementById('telefone').value;
+      const contrato = document.getElementById('contrato').value;
+      const banco = document.getElementById('banco').value;
+      const valorContrato = document.getElementById('valorContrato').value;
+      const valorParcelas = document.getElementById('valorParcelas').value;
+      const parcelas = document.getElementById('parcelas').value;
+      const juros = document.getElementById('juros').value;
+      const obs = document.getElementById('obs').value;
+
+      const mensagem = encodeURIComponent(
+        `Olá! Gostaria de uma análise gratuita.\n\n` +
+        `👤 Nome: ${nome}\n` +
+        `📄 CPF: ${cpf}\n` +
+        `📧 E-mail: ${email}\n` +
+        `📞 Telefone: ${telefone}\n` +
+        `📑 Tipo de contrato: ${contrato}\n` +
+        `🏦 Banco: ${banco}\n` +
+        `💰 Valor total: ${valorContrato}\n` +
+        `💸 Valor das parcelas: ${valorParcelas}\n` +
+        `🔢 Parcelas pagas/a pagar: ${parcelas}\n` +
+        `📈 Juros informados: ${juros}\n` +
+        `📝 Observações: ${obs}`
+      );
+
+      const url = `https://wa.me/5521983490595?text=${mensagem}`;
+      window.open(url, '_blank');
+    });
+  </script>
+
+</body>
+</html>
